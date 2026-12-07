@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilam Realty – Admin Console</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--tx:#1b2621;--mu:#68766f;--br:#e0e6e3;--ac:#1f6f50;--ac2:#e8f2ec;--hd:#12382b;--w:#a86a00;--wb:#fdf1dc;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#17201b;--tx:#e9f0ec;--mu:#95a49b;--br:#27332c;--ac:#4cc08f;--ac2:#1c2e25;--hd:#0b1511;--w:#f0b658;--wb:#3a2d12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}a{color:var(--ac)}
+header{background:var(--hd);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:700;font-size:18px}.logo span{color:#8fdcb5}.logo small{font-weight:400;color:#a9c4b7;margin-left:8px}
+header select{background:#1d4a3a;color:#fff;border:1px solid #3e7561;border-radius:8px;padding:6px 10px}
+#bn{display:none;background:var(--wb);color:var(--w);padding:8px 18px;font-size:14px}
+.tabs{display:flex;gap:4px;padding:10px 18px 0;overflow-x:auto;border-bottom:1px solid var(--br);background:var(--card)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;color:var(--mu);white-space:nowrap;font-weight:600}
+.tabs button.on{color:var(--ac);border-color:var(--ac)}
+main{max-width:1040px;margin:0 auto;padding:18px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.k div,.box{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:14px}
+.k b{display:block;font-size:26px}.k span,.mu{color:var(--mu);font-size:13px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.bar i{display:block;height:12px;background:var(--ac);border-radius:6px}.bar span:first-child{width:120px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--br);min-width:680px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--br);font-size:14px;vertical-align:top}th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase}
+.st{display:inline-block;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--ac2);color:var(--ac)}.st.p{background:var(--wb);color:var(--w)}
+.b{background:var(--ac);color:#fff;border:0;border-radius:7px;padding:5px 12px;cursor:pointer;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b{color:#06140d}}
+td select{background:var(--bg);border:1px solid var(--br);border-radius:6px;padding:4px}
+.v{display:none}.v.on{display:block}h2{margin:0 0 12px;font-size:20px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.fm input,.fm select{padding:9px;border:1px solid var(--br);border-radius:8px;background:var(--bg);width:100%}
+</style></head><body>
+<header><div class="logo">Nilam<span>Realty</span><small>Admin Console</small></div>
+<select id="br"><option value="">All branches (Super Admin)</option></select></header>
+<div id="bn"></div>
+<div class="tabs" id="tb"></div>
+<main>
+<div class="v on" id="v0"><div class="k" id="kp"></div><div class="box"><h2>Enquiries by branch</h2><div id="ch"></div></div>
+<h2 style="margin-top:20px">Unassigned leads</h2><div class="tw"><table id="t0"></table></div></div>
+<div class="v" id="v1"><h2>Properties</h2><div class="box fm"><input id="pt" placeholder="Title, e.g. 3 BHK Villa, Adyar"><select id="pb2"></select><select id="pty"></select><input id="pp" type="number" min="0" step="any" placeholder="Price (₹ lakh)"><input id="pa" placeholder="Area, e.g. 1,200 sq ft"><select id="ps"></select><button class="b" onclick="addP()">Add property</button></div><div class="tw"><table id="t1"></table></div></div>
+<div class="v" id="v2"><h2>Lead pipeline</h2><div class="tw"><table id="t2"></table></div></div>
+<div class="v" id="v3"><h2>Site visits</h2><div class="tw"><table id="t3"></table></div></div>
+<div class="v" id="v4"><h2>Commissions</h2><div class="tw"><table id="t4"></table></div></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},N=parent.NX;
+function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+var BR=["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Erode","Vellore","Thanjavur","Hosur","Kanyakumari","Tiruppur"];
+var AG={Chennai:["Suresh","Kavitha"],Coimbatore:["Divya","Mohan"],Madurai:["Prakash","Nandini"],Tiruchirappalli:["Ramesh","Janani"],Salem:["Anand","Selvi"],Tirunelveli:["Bala","Murugan"]};
+var STG=["New","Contacted","Site visit","Negotiation","Closed"],PS=["Pending","Approved","On hold","Sold"],TY=["Apartment","Plot","Villa","Commercial","Agricultural"],SRC=["Owner","Builder","Partner","Company-owned"];
+var CM=[["Priya N. – Shop, Cantonment","Tiruchirappalli","Buyer","₹ 95,000","Paid"],["Priya N. – Shop, Cantonment","Tiruchirappalli","Seller","₹ 95,000","Due"],["Ravi V. – Villa, Adyar","Chennai","Seller","₹ 2,10,000","Due"],["Nithya S. – Plot, Race Course","Coimbatore","Buyer","₹ 60,000","Paid"]];
+var rm="";
+function fm(n){return !n?"Price on request":n>=1e7?"₹ "+parseFloat((n/1e7).toFixed(2))+" Cr":"₹ "+Math.round(n/1e5)+" L"}
+function opt(a,v){return a.map(function(x){return "<option"+(x==v?" selected":"")+">"+e(x)+"</option>"}).join("")}
+function ok(p){return p.catch(function(x){var b=$("bn");b.textContent="Could not save: "+((x&&x.message)||"error");b.style.display="block"})}
+function setL(id,f,v){var o={};o[f]=v;ok(N.upd("leads",id,o))}
+function setP(id,v){ok(N.upd("properties",id,{status:v}))}
+function apv(id){setP(id,"Approved")}function cfm(id){setL(id,"vStatus","Confirmed")}
+function rmReq(id){rm=id;draw()}function rmNo(){rm="";draw()}function rmDo(id){rm="";ok(N.del("properties",id))}
+function addP(){var t=$("pt").value.trim();if(!t){$("pt").focus();$("pt").style.borderColor="#c0392b";return}
+var pr=parseFloat($("pp").value);ok(N.add("properties",{title:t,branch:$("pb2").value,type:$("pty").value,price:isNaN(pr)?0:Math.round(pr*100000),area:$("pa").value.trim()||"—",source:$("ps").value,status:"Pending",createdAt:Date.now()}));
+$("pt").value="";$("pp").value="";$("pa").value="";$("pt").style.borderColor=""}
+function bt(fn,id,label,st){return "<button class=\"b\" style=\""+(st||"")+"\" data-id=\""+e(id)+"\" onclick=\""+fn+"(this.dataset.id)\">"+label+"</button> "}
+function sel(fn,id,list,v,blank){return "<select data-id=\""+e(id)+"\" onchange=\""+fn+"\">"+(blank||"")+opt(list,v)+"</select>"}
+function ag(r){return sel("setL(this.dataset.id,'agent',this.value)",r.id,AG[r.branch]||["Duty executive","Branch manager"],r.agent,r.agent?"":"<option value=\"\">Assign agent…</option>")}
+function ct(r){return "<b>"+e(r.name)+"</b><br><a href=\"tel:"+e((r.phone||"").replace(/\s/g,""))+"\">"+e(r.phone)+"</a><br><span class=\"mu\">"+e(r.email||"—")+"</span>"}
+function src(r){return e(r.source)+(r.prop?"<br><span class=\"mu\">"+e(r.prop)+"</span>":"")}
+function pill(s){return "<span class=\"st "+(/Pending|Requested|Due|New/.test(s)?"p":"")+"\">"+e(s)+"</span>"}
+function tbl(h,rows){return "<tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+(rows.join("")||"<tr><td colspan=\"9\" class=\"mu\">Nothing to show.</td></tr>")}
+function srt(a){return a.slice().sort(function(x,y){return (y.createdAt||0)-(x.createdAt||0)})}
+function draw(){var b=$("br").value,f=function(r){return !b||r.branch==b},bn=$("bn");
+if(N.state=="off"){bn.textContent="Live data is unavailable here. Open the demo while signed in to claude.ai.";bn.style.display="block"}
+else if(N.state=="loading"){bn.textContent="Loading…";bn.style.display="block"}else bn.style.display="none";
+var P=srt(N.props).filter(f),L=srt(N.leads).filter(f),V=L.filter(function(r){return r.vDate});
+$("kp").innerHTML=[["Live properties",P.filter(function(r){return r.status=="Approved"}).length],["Awaiting approval",P.filter(function(r){return r.status=="Pending"}).length],["Open leads",L.filter(function(r){return r.stage!="Closed"}).length],["Unassigned leads",L.filter(function(r){return !r.agent}).length],["Visits to confirm",V.filter(function(r){return r.vStatus=="Requested"}).length]].map(function(k){return "<div><b>"+k[1]+"</b><span>"+k[0]+"</span></div>"}).join("");
+$("ch").innerHTML=BR.map(function(c){var n=N.leads.filter(function(r){return r.branch==c}).length;return "<div class=\"bar\"><span>"+c+"</span><i style=\"width:"+n*40+"px\"></i><span class=\"mu\">"+n+"</span></div>"}).join("");
+$("t0").innerHTML=tbl(["Customer &amp; contact","Branch","Source","Assign agent"],L.filter(function(r){return !r.agent}).map(function(r){return "<tr><td>"+ct(r)+"</td><td>"+e(r.branch)+"</td><td>"+src(r)+"</td><td>"+ag(r)+"</td></tr>"}));
+$("t1").innerHTML=tbl(["Property","Branch","Source","Status","Actions"],P.map(function(r){return "<tr><td><b>"+e(r.title)+"</b><br><span class=\"mu\">"+e(r.type)+" · "+fm(r.price)+" · "+e(r.area)+"</span></td><td>"+e(r.branch)+"</td><td>"+e(r.source)+"</td><td>"+sel("setP(this.dataset.id,this.value)",r.id,PS,r.status)+"</td><td>"+(r.status=="Pending"?bt("apv",r.id,"Approve"):"")+(rm==r.id?bt("rmDo",r.id,"Confirm remove","background:#c0392b;color:#fff")+bt("rmNo",r.id,"Cancel","background:var(--mu);color:#fff"):bt("rmReq",r.id,"Remove","background:transparent;color:#c0392b;border:1px solid #c0392b"))+"</td></tr>"}));
+$("t2").innerHTML=tbl(["Customer &amp; contact","Branch","Source","Stage","Assigned agent"],L.map(function(r){return "<tr><td>"+ct(r)+"</td><td>"+e(r.branch)+"</td><td>"+src(r)+"</td><td>"+sel("setL(this.dataset.id,'stage',this.value)",r.id,STG,r.stage)+"</td><td>"+ag(r)+"</td></tr>"}));
+$("t3").innerHTML=tbl(["Customer &amp; contact","Property","Branch","Preferred date","Status",""],V.map(function(r){return "<tr><td>"+ct(r)+"</td><td>"+e(r.prop||"—")+"</td><td>"+e(r.branch)+"</td><td>"+e(r.vDate)+"</td><td>"+pill(r.vStatus||"Requested")+"</td><td>"+(r.vStatus=="Confirmed"?"":bt("cfm",r.id,"Confirm"))+"</td></tr>"}));
+$("t4").innerHTML=tbl(["Deal","Branch","Payer","Amount","Status",""],CM.map(function(r,i){return (!b||r[1]==b)?"<tr><td>"+e(r[0])+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+pill(r[4])+"</td><td>"+(r[4]=="Due"?"<button class=\"b\" onclick=\"CM["+i+"][4]='Paid';draw()\">Mark paid</button>":"")+"</td></tr>":""}));}
+function show(n){for(var i=0;i<5;i++)$("v"+i).className="v"+(i==n?" on":"");[].forEach.call($("tb").children,function(x,i){x.className=i==n?"on":""})}
+["Dashboard","Properties","Leads","Site visits","Commissions"].forEach(function(t,i){var x=document.createElement("button");x.textContent=t;x.onclick=function(){show(i)};$("tb").appendChild(x)});
+BR.forEach(function(c){$("br").add(new Option(c,c));$("pb2").add(new Option(c,c))});
+TY.forEach(function(c){$("pty").add(new Option(c,c))});SRC.forEach(function(c){$("ps").add(new Option(c,c))});
+$("br").onchange=draw;show(0);N.on(draw);
+</script></body></html>

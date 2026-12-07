@@ -1,0 +1,147 @@
+{
+  "properties": [
+    {
+      "id": "p1",
+      "title": "2 BHK Apartment, OMR",
+      "branch": "Chennai",
+      "type": "Apartment",
+      "price": 6800000,
+      "area": "1,120 sq ft",
+      "source": "Company-owned",
+      "status": "Pending"
+    },
+    {
+      "id": "p2",
+      "title": "East-facing Plot, Saravanampatti",
+      "branch": "Coimbatore",
+      "type": "Plot",
+      "price": 4200000,
+      "area": "2,400 sq ft",
+      "source": "Owner",
+      "status": "Approved"
+    },
+    {
+      "id": "p3",
+      "title": "3 BHK Villa, K. Pudur",
+      "branch": "Madurai",
+      "type": "Villa",
+      "price": 13500000,
+      "area": "2,350 sq ft",
+      "source": "Builder",
+      "status": "Approved"
+    },
+    {
+      "id": "p4",
+      "title": "Shop Space, Cantonment",
+      "branch": "Tiruchirappalli",
+      "type": "Commercial",
+      "price": 9500000,
+      "area": "900 sq ft",
+      "source": "Partner",
+      "status": "Approved"
+    },
+    {
+      "id": "p5",
+      "title": "Farmland, 3 acres, Palayamkottai",
+      "branch": "Tirunelveli",
+      "type": "Agricultural",
+      "price": 5500000,
+      "area": "3 acres",
+      "source": "Owner",
+      "status": "Pending"
+    },
+    {
+      "id": "p6",
+      "title": "Gated Community Plot, Fairlands",
+      "branch": "Salem",
+      "type": "Plot",
+      "price": 3800000,
+      "area": "1,800 sq ft",
+      "source": "Builder",
+      "status": "Approved"
+    },
+    {
+      "id": "p7",
+      "title": "Turmeric Farmland, Perundurai Road",
+      "branch": "Erode",
+      "type": "Agricultural",
+      "price": 4800000,
+      "area": "2 acres",
+      "source": "Owner",
+      "status": "Approved"
+    }
+  ],
+  "leads": [
+    {
+      "id": "l1",
+      "name": "Arun K.",
+      "branch": "Chennai",
+      "phone": "98400 11223",
+      "email": "arun.k@mail.example",
+      "stage": "New",
+      "agent": "",
+      "vDate": "2026-12-14",
+      "vStatus": "Confirmed"
+    },
+    {
+      "id": "l2",
+      "name": "Meena R.",
+      "branch": "Coimbatore",
+      "phone": "98940 22334",
+      "email": "meena.r@mail.example",
+      "stage": "Contacted",
+      "agent": "Divya",
+      "vDate": "2026-12-13",
+      "vStatus": "Requested"
+    },
+    {
+      "id": "l3",
+      "name": "Karthik S.",
+      "branch": "Madurai",
+      "phone": "97910 33445",
+      "email": "karthik.s@mail.example",
+      "stage": "Site visit",
+      "agent": "Prakash",
+      "vDate": "2026-12-12",
+      "vStatus": "Requested"
+    },
+    {
+      "id": "l4",
+      "name": "Lakshmi P.",
+      "branch": "Salem",
+      "phone": "99520 44556",
+      "email": "lakshmi.p@mail.example",
+      "stage": "Negotiation",
+      "agent": "Anand",
+      "vDate": "2026-12-15",
+      "vStatus": "Confirmed"
+    },
+    {
+      "id": "l5",
+      "name": "Vignesh M.",
+      "branch": "Tirunelveli",
+      "phone": "98650 55667",
+      "email": "vignesh.m@mail.example",
+      "stage": "New",
+      "agent": ""
+    },
+    {
+      "id": "l6",
+      "name": "Priya N.",
+      "branch": "Tiruchirappalli",
+      "phone": "94430 66778",
+      "email": "priya.n@mail.example",
+      "stage": "Closed",
+      "agent": "Ramesh"
+    },
+    {
+      "id": "l7",
+      "name": "Sathish T.",
+      "branch": "Chennai",
+      "phone": "98410 77889",
+      "email": "sathish.t@mail.example",
+      "stage": "Contacted",
+      "agent": "Suresh"
+    }
+  ]
+}
